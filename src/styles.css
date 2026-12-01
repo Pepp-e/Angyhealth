@@ -10,16 +10,19 @@
 .bottom-nav { isolation: isolate; }
 .bottom-nav-depth {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 15svh;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, color-mix(in oklch, var(--sky-bottom) 60%, transparent));
   backdrop-filter: blur(8px);
   mask-image: linear-gradient(to bottom, transparent, black);
 }
+
+/* Home's depth samples only the sky, below all screen content. The reference
+   line is 24 CSS pixels above the unchanged navigation's upper edge. */
+.bottom-nav-home { isolation: auto; z-index: auto; }
+.bottom-nav-home > .bottom-nav-depth { top: -1.5rem; z-index: -5; }
+.bottom-nav-home > ul { position: relative; z-index: 50; }
 
 /* Only screen contents are composited during gestures; no resting transform
    or containment that could change fixed dialogs, glass, or page scrolling. */
