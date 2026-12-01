@@ -92,7 +92,7 @@ export function PinGate({ children }: { children: ReactNode }) {
 
   if (intro) {
     return (
-      <main className="grid min-h-svh w-full place-items-center overflow-hidden">
+      <main className="browser-viewport-screen grid w-full place-items-center overflow-hidden">
         <span className="animate-cloud-cross inline-block">
           <svg viewBox="0 0 200 130" className="cloud-glow-lg h-auto w-56" role="img" aria-hidden>
             <defs>
@@ -125,7 +125,7 @@ export function PinGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col items-center justify-center px-5 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+    <main className="browser-viewport-screen mx-auto flex w-full max-w-md flex-col items-center justify-center px-5 pt-[calc(env(safe-area-inset-top)+var(--browser-viewport-top)+var(--browser-safe-gap)+1rem)] pb-[calc(env(safe-area-inset-bottom)+var(--browser-viewport-bottom)+var(--browser-safe-gap)+1rem)]">
       <GlassPanel className={`animate-pin-zoom-in w-full px-5 py-7 ${error ? "animate-quick-bounce" : ""}`}>
         <h1 className="text-center text-[clamp(1.25rem,5.6vw,1.6rem)] font-bold tracking-tight text-foreground">
           {t('Inserisci il codice "0000".')}

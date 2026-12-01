@@ -21,6 +21,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { Analytics } from "@/components/Analytics";
 import { haptic } from "@/lib/vibration";
+import { BROWSER_SAFE_GAP_PX, getBrowserViewportMetrics } from "@/lib/browser-viewport";
 import "@/lib/install-prompt";
 
 function NotFoundComponent() {
@@ -185,7 +186,8 @@ function RootComponent() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  // Tastiera iOS/Android: nasconde la barra inferiore e mantiene visibile il campo attivo.
+  // Viewport reale: adatta il contenuto alle barre native e alla tastiera,
+  // lasciando invariate posizione e geometria della navigazione interna.
   useEffect(() => {
     const vv = window.visualViewport;
     const root = document.documentElement;
@@ -193,6 +195,17 @@ function RootComponent() {
     const update = () => {
       const open = vv ? window.innerHeight - vv.height > 140 : false;
       root.classList.toggle("kb-open", open);
+      const metrics = getBrowserViewportMetrics({
+        layoutHeight: window.innerHeight,
+        visibleHeight: vv?.height ?? window.innerHeight,
+        offsetTop: vv?.offsetTop ?? 0,
+        scale: vv?.scale ?? 1,
+        keyboardOpen: open,
+      });
+      root.style.setProperty("--browser-viewport-height", `${metrics.visibleHeight}px`);
+      root.style.setProperty("--browser-viewport-top", `${metrics.top}px`);
+      root.style.setProperty("--browser-viewport-bottom", `${metrics.bottom}px`);
+      root.style.setProperty("--browser-safe-gap", `${BROWSER_SAFE_GAP_PX}px`);
       if (!open) return;
       const el = document.activeElement as HTMLElement | null;
       if (el && /^(TEXTAREA|INPUT)$/.test(el.tagName)) {
@@ -200,14 +213,24 @@ function RootComponent() {
       }
     };
 
-    const onFocusOut = () => root.classList.remove("kb-open");
+    const onFocusOut = () => {
+      root.classList.remove("kb-open");
+      update();
+    };
 
     vv?.addEventListener("resize", update);
     vv?.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    window.addEventListener("orientationchange", update);
+    window.addEventListener("pageshow", update);
     document.addEventListener("focusout", onFocusOut);
+    update();
     return () => {
       vv?.removeEventListener("resize", update);
       vv?.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("orientationchange", update);
+      window.removeEventListener("pageshow", update);
       document.removeEventListener("focusout", onFocusOut);
       root.classList.remove("kb-open");
     };

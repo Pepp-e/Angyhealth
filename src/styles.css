@@ -507,9 +507,29 @@ body {
 
 /* --- Correzioni mobile --- */
 
-/* Evita il pull-to-refresh accidentale mantenendo lo scroll normale. */
+/* Altezza e ostruzioni reali del viewport, aggiornate dal livello globale.
+   Il gap richiesto si aggiunge alle safe area, senza modificare la navbar. */
+:root {
+  --browser-viewport-height: 100dvh;
+  --browser-viewport-top: 0px;
+  --browser-viewport-bottom: 0px;
+  --browser-safe-gap: 5px;
+}
+
+.browser-viewport-screen {
+  min-height: 100svh;
+  min-height: calc(
+    var(--browser-viewport-height) +
+    var(--browser-viewport-top) +
+    var(--browser-viewport-bottom)
+  );
+}
+
+/* Continuità dello stesso cielo anche nelle aree che il browser espone
+   durante resize e overscroll; le barre native restano sotto il loro controllo. */
 html,
 body {
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
   overscroll-behavior-y: contain;
 }
 
