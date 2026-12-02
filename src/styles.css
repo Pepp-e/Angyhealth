@@ -525,11 +525,9 @@ body {
   );
 }
 
-/* Continuità dello stesso cielo anche nelle aree che il browser espone
-   durante resize e overscroll; le barre native restano sotto il loro controllo. */
+/* Evita il pull-to-refresh accidentale mantenendo lo scroll normale. */
 html,
 body {
-  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
   overscroll-behavior-y: contain;
 }
 
