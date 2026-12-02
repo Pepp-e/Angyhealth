@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Daily notifications use native Web Push and a messaging-only worker, never app-shell caching, to preserve the existing PWA behavior.
+- Native toolbar tint hints are scoped to iPhone Safari: sample the existing sky-bottom token for theme-color and paint only the document canvas behind the original sky, so Chrome and screen geometry remain unchanged.
 - Tris is a separate secondary route with local React game state and a pure tested rules module; bot difficulty selects random, immediate-tactics/mixed, or optimal minimax moves with injectable randomness for deterministic tests, without new dependencies or changes to other games.
 - Main-screen swipes share the bottom-navigation destination list and move only the stable Outlet surface; adjacent inert previews reuse existing screen markup with a preview context that disables photo writes and notification effects, so speculative rendering cannot mutate device state.
 - Notification UI stores canonical translation keys and scopes theme styling to its own wrapper; navigation depth remains pointer-transparent with unchanged control geometry. On Home only, its stacking sits between the sky and screen content so the taller backdrop cannot blur scrolling content; other routes retain the navigation stacking context.

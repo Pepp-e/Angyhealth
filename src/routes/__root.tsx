@@ -23,6 +23,7 @@ import { Analytics } from "@/components/Analytics";
 import { haptic } from "@/lib/vibration";
 import { BROWSER_SAFE_GAP_PX, getBrowserViewportMetrics } from "@/lib/browser-viewport";
 import "@/lib/install-prompt";
+import { safariToolbarScript } from "@/lib/safari-toolbar";
 
 function NotFoundComponent() {
   return (
@@ -143,6 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children:
           "try{if(localStorage.getItem('nuvola:night')==='on'){document.documentElement.classList.add('night')}}catch(e){}",
       },
+      { children: safariToolbarScript },
     ],
   }),
   shellComponent: RootShell,

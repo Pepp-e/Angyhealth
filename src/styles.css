@@ -261,6 +261,16 @@ body {
   text-shadow: var(--text-glow);
 }
 
+/* Safari 26 samples the document canvas; older Safari uses theme-color.
+   Keep the body transparent so the original negative-z sky/clouds remain visible.
+   Do not change color-scheme: that would also restyle native form controls. */
+html.iphone-safari-toolbar {
+  background-color: var(--sky-bottom);
+}
+html.iphone-safari-toolbar body {
+  background-color: transparent;
+}
+
 @utility bg-sky {
   background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
 }
