@@ -58,7 +58,7 @@ function VibrationToggle() {
     <ToggleRow
       label="Vibrazione"
       enabled={enabled}
-      className="mt-6"
+      className="vibration-setting mt-6"
       onToggle={() => {
         const next = !enabled;
         setEnabled(next);
@@ -79,7 +79,7 @@ function HapticsToggle() {
     <ToggleRow
       label="Feedback tattile"
       enabled={enabled}
-      className="mt-4"
+      className="vibration-setting mt-4"
       onToggle={() => {
         const next = !enabled;
         setEnabled(next);

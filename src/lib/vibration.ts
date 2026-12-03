@@ -66,3 +66,36 @@ export function haptic() {
   if (Date.now() - lastVibration < 200) return;
   vibrate(10);
 }
+
+/**
+ * Rileva la piattaforma iOS (iPhone, iPad, iPod) indipendentemente dal browser:
+ * Safari, Chrome per iOS e le web app installate sulla schermata Home usano tutte
+ * lo stesso motore WebKit, che non espone navigator.vibrate.
+ * iPadOS si presenta come Macintosh: si riconosce dai punti di contatto.
+ */
+export function isIOSPlatform(
+  userAgent: string,
+  platform: string,
+  maxTouchPoints: number,
+): boolean {
+  return /iPhone|iPad|iPod/.test(userAgent)
+    || (platform === "MacIntel" && maxTouchPoints > 1);
+}
+
+/** Segna il documento prima del primo disegno, così i controlli non compariono mai. */
+function markIOSVibrationSupport(
+  isIOS: (userAgent: string, platform: string, maxTouchPoints: number) => boolean,
+) {
+  try {
+    if (!isIOS(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)) return;
+    // La regola viene iniettata prima del primo disegno: nessun attributo del
+    // documento cambia, quindi l'idratazione resta identica al markup del server.
+    const style = document.createElement("style");
+    style.textContent = ".vibration-setting{display:none}";
+    document.head.appendChild(style);
+  } catch {
+    /* navigator non disponibile */
+  }
+}
+
+export const iosVibrationScript = `(${markIOSVibrationSupport.toString()})(${isIOSPlatform.toString()});`;
