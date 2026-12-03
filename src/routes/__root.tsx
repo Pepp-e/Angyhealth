@@ -177,6 +177,33 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  // Safari gesture fallback; never cancel single-finger scrolling or taps.
+  useEffect(() => {
+    const preventZoom = (event: Event) => {
+      if (event.cancelable) event.preventDefault();
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length > 1) preventZoom(event);
+    };
+    const onContextMenu = (event: MouseEvent) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest(
+        'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
+      )) return;
+      preventZoom(event);
+    };
+    document.addEventListener("gesturestart", preventZoom, { passive: false });
+    document.addEventListener("gesturechange", preventZoom, { passive: false });
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
+    document.addEventListener("contextmenu", onContextMenu);
+    return () => {
+      document.removeEventListener("gesturestart", preventZoom);
+      document.removeEventListener("gesturechange", preventZoom);
+      document.removeEventListener("touchmove", onTouchMove);
+      document.removeEventListener("contextmenu", onContextMenu);
+    };
+  }, []);
+
   // Feedback tattile generale su ogni elemento interattivo.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
