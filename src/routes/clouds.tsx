@@ -24,10 +24,12 @@ const clouds: {
 export const Route = createFileRoute("/clouds")({
   head: () => ({
     meta: [
-      { title: "Schermata 1 — AngyHealth" },
+      { title: "Nuvole — AngyHealth" },
       { name: "description", content: "Seconda schermata con quattro nuvole colorate." },
-      { property: "og:title", content: "Schermata 1 — AngyHealth" },
+      { property: "og:title", content: "Nuvole — AngyHealth" },
       { property: "og:description", content: "Seconda schermata con quattro nuvole colorate." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

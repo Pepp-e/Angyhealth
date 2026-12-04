@@ -5,10 +5,12 @@ import { GlassPanel } from "@/components/GlassPanel";
 export const Route = createFileRoute("/ai")({
   head: () => ({
     meta: [
-      { title: "Schermata 3 — AngyHealth" },
+      { title: "Assistente IA — AngyHealth" },
       { name: "description", content: "Terza schermata secondaria dell'app AngyHealth." },
-      { property: "og:title", content: "Schermata 3 — AngyHealth" },
+      { property: "og:title", content: "Assistente IA — AngyHealth" },
       { property: "og:description", content: "Terza schermata secondaria dell'app AngyHealth." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (
