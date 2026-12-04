@@ -1,5 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
-import { vibrate } from "@/lib/vibration";
+import { requestBack } from "@/lib/back-navigation";
 import { useT } from "@/lib/i18n";
 
 /** Pulsante "Indietro" Liquid Glass, torna alla schermata precedente. */
@@ -10,10 +10,10 @@ export function BackButton() {
   return (
     <button
       type="button"
+      data-app-back
       aria-label={t("Torna indietro")}
       onClick={() => {
-        vibrate(10);
-        router.history.back();
+        requestBack(router.history);
       }}
       className="glass mb-2 grid size-11 shrink-0 place-items-center self-start rounded-full text-foreground transition-transform active:scale-[0.96]"
     >

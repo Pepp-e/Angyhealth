@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SkyBackground } from "@/components/SkyBackground";
 import { BottomNav } from "@/components/BottomNav";
 import { SwipeNavigation } from "@/components/SwipeNavigation";
+import { NativeBackNavigation } from "@/components/NativeBackNavigation";
 import { PinGate } from "@/components/PinGate";
 import { OfflineOverlay } from "@/components/OfflineOverlay";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -272,6 +273,7 @@ function RootComponent() {
       <Analytics />
       <SkyBackground />
       <PinGate>
+        <NativeBackNavigation />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <SwipeNavigation><Outlet /></SwipeNavigation>
         <BottomNav />
