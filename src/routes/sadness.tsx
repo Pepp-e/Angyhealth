@@ -60,7 +60,7 @@ function MusicTile({
 }
 
 
-export const Route = createFileRoute("/nuvola-3")({
+export const Route = createFileRoute("/sadness")({
   head: () => ({
     meta: [
       { title: "Tristezza — AngyHealth" },

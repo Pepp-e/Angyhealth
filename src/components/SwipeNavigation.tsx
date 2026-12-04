@@ -5,17 +5,17 @@ import { SwipePreviewContext } from "@/lib/swipe-preview";
 
 const loaders = {
   "/": () => import("@/routes/index").then((m) => ({ default: m.Index })),
-  "/schermata-5": () => import("@/routes/schermata-5").then((m) => ({ default: m.MinigiochiScreen })),
-  "/schermata-2": () => import("@/routes/schermata-2").then((m) => ({ default: m.Ricordi })),
-  "/schermata-4": () => import("@/routes/schermata-4").then((m) => ({ default: m.AiutoScreen })),
-  "/schermata-6": () => import("@/routes/schermata-6").then((m) => ({ default: m.Impostazioni })),
+  "/minigames": () => import("@/routes/minigames").then((m) => ({ default: m.MinigiochiScreen })),
+  "/memories": () => import("@/routes/memories").then((m) => ({ default: m.Ricordi })),
+  "/contacts": () => import("@/routes/contacts").then((m) => ({ default: m.AiutoScreen })),
+  "/settings": () => import("@/routes/settings").then((m) => ({ default: m.Impostazioni })),
 };
 const screens = {
   "/": lazy(loaders["/"]),
-  "/schermata-5": lazy(loaders["/schermata-5"]),
-  "/schermata-2": lazy(loaders["/schermata-2"]),
-  "/schermata-4": lazy(loaders["/schermata-4"]),
-  "/schermata-6": lazy(loaders["/schermata-6"]),
+  "/minigames": lazy(loaders["/minigames"]),
+  "/memories": lazy(loaders["/memories"]),
+  "/contacts": lazy(loaders["/contacts"]),
+  "/settings": lazy(loaders["/settings"]),
 };
 type MainPath = keyof typeof screens;
 type Gesture = { x: number; y: number; time: number; dx: number; width: number; horizontal: boolean; samples: { t: number; x: number }[] };

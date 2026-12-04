@@ -90,7 +90,7 @@ function HapticsToggle() {
 }
 
 
-export const Route = createFileRoute("/schermata-6")({
+export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Impostazioni — AngyHealth" },

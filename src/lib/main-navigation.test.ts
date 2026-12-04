@@ -3,14 +3,14 @@ import { adjacentMainPath, commitsSwipe, mainNavigation, swipeIntent } from "./m
 
 describe("main-screen gestures", () => {
   it("follows the five existing navigation destinations in both directions", () => {
-    expect(mainNavigation.map((item) => item.to)).toEqual(["/schermata-5", "/schermata-2", "/", "/schermata-4", "/schermata-6"]);
-    expect(adjacentMainPath("/", -100)).toBe("/schermata-4");
-    expect(adjacentMainPath("/", 100)).toBe("/schermata-2");
+    expect(mainNavigation.map((item) => item.to)).toEqual(["/minigames", "/memories", "/", "/contacts", "/settings"]);
+    expect(adjacentMainPath("/", -100)).toBe("/contacts");
+    expect(adjacentMainPath("/", 100)).toBe("/memories");
   });
   it("does not wrap the ends or enable secondary screens", () => {
-    expect(adjacentMainPath("/schermata-5", 100)).toBeUndefined();
-    expect(adjacentMainPath("/schermata-6", -100)).toBeUndefined();
-    for (const path of ["/note", "/lettera", "/nuvola-1", "/nuvola-2", "/nuvola-4"]) {
+    expect(adjacentMainPath("/minigames", 100)).toBeUndefined();
+    expect(adjacentMainPath("/settings", -100)).toBeUndefined();
+    for (const path of ["/notes", "/private", "/anger", "/panic", "/anxiety"]) {
       expect(adjacentMainPath(path, -100)).toBeUndefined();
     }
   });

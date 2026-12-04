@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { GlassPanel } from "@/components/GlassPanel";
 
-export const Route = createFileRoute("/schermata-3")({
+export const Route = createFileRoute("/ai")({
   head: () => ({
     meta: [
       { title: "Schermata 3 — AngyHealth" },

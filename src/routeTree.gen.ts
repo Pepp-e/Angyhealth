@@ -10,19 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as LetteraRouteImport } from './routes/lettera'
-import { Route as NoteRouteImport } from './routes/note'
-import { Route as Nuvola1RouteImport } from './routes/nuvola-1'
-import { Route as Nuvola2RouteImport } from './routes/nuvola-2'
-import { Route as Nuvola3RouteImport } from './routes/nuvola-3'
-import { Route as Nuvola4RouteImport } from './routes/nuvola-4'
-import { Route as Schermata1RouteImport } from './routes/schermata-1'
-import { Route as Schermata2RouteImport } from './routes/schermata-2'
-import { Route as Schermata3RouteImport } from './routes/schermata-3'
-import { Route as Schermata4RouteImport } from './routes/schermata-4'
-import { Route as Schermata5RouteImport } from './routes/schermata-5'
-import { Route as Schermata6RouteImport } from './routes/schermata-6'
-import { Route as TrisRouteImport } from './routes/tris'
+import { Route as AiRouteImport } from './routes/ai'
+import { Route as AngerRouteImport } from './routes/anger'
+import { Route as AnxietyRouteImport } from './routes/anxiety'
+import { Route as CloudsRouteImport } from './routes/clouds'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as MinigamesRouteImport } from './routes/minigames'
+import { Route as NotesRouteImport } from './routes/notes'
+import { Route as PanicRouteImport } from './routes/panic'
+import { Route as PrivateRouteImport } from './routes/private'
+import { Route as SadnessRouteImport } from './routes/sadness'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TicTacToeRouteImport } from './routes/tic-tac-toe'
 import { Route as ApiPublicJobsDailyRemindersRouteImport } from './routes/api/public/jobs/daily-reminders'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,69 +30,69 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LetteraRoute = LetteraRouteImport.update({
-  id: '/lettera',
-  path: '/lettera',
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NoteRoute = NoteRouteImport.update({
-  id: '/note',
-  path: '/note',
+const AngerRoute = AngerRouteImport.update({
+  id: '/anger',
+  path: '/anger',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Nuvola1Route = Nuvola1RouteImport.update({
-  id: '/nuvola-1',
-  path: '/nuvola-1',
+const AnxietyRoute = AnxietyRouteImport.update({
+  id: '/anxiety',
+  path: '/anxiety',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Nuvola2Route = Nuvola2RouteImport.update({
-  id: '/nuvola-2',
-  path: '/nuvola-2',
+const CloudsRoute = CloudsRouteImport.update({
+  id: '/clouds',
+  path: '/clouds',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Nuvola3Route = Nuvola3RouteImport.update({
-  id: '/nuvola-3',
-  path: '/nuvola-3',
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Nuvola4Route = Nuvola4RouteImport.update({
-  id: '/nuvola-4',
-  path: '/nuvola-4',
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata1Route = Schermata1RouteImport.update({
-  id: '/schermata-1',
-  path: '/schermata-1',
+const MinigamesRoute = MinigamesRouteImport.update({
+  id: '/minigames',
+  path: '/minigames',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata2Route = Schermata2RouteImport.update({
-  id: '/schermata-2',
-  path: '/schermata-2',
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata3Route = Schermata3RouteImport.update({
-  id: '/schermata-3',
-  path: '/schermata-3',
+const PanicRoute = PanicRouteImport.update({
+  id: '/panic',
+  path: '/panic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata4Route = Schermata4RouteImport.update({
-  id: '/schermata-4',
-  path: '/schermata-4',
+const PrivateRoute = PrivateRouteImport.update({
+  id: '/private',
+  path: '/private',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata5Route = Schermata5RouteImport.update({
-  id: '/schermata-5',
-  path: '/schermata-5',
+const SadnessRoute = SadnessRouteImport.update({
+  id: '/sadness',
+  path: '/sadness',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Schermata6Route = Schermata6RouteImport.update({
-  id: '/schermata-6',
-  path: '/schermata-6',
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrisRoute = TrisRouteImport.update({
-  id: '/tris',
-  path: '/tris',
+const TicTacToeRoute = TicTacToeRouteImport.update({
+  id: '/tic-tac-toe',
+  path: '/tic-tac-toe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicJobsDailyRemindersRoute =
@@ -104,125 +104,125 @@ const ApiPublicJobsDailyRemindersRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/lettera': typeof LetteraRoute
-  '/note': typeof NoteRoute
-  '/nuvola-1': typeof Nuvola1Route
-  '/nuvola-2': typeof Nuvola2Route
-  '/nuvola-3': typeof Nuvola3Route
-  '/nuvola-4': typeof Nuvola4Route
-  '/schermata-1': typeof Schermata1Route
-  '/schermata-2': typeof Schermata2Route
-  '/schermata-3': typeof Schermata3Route
-  '/schermata-4': typeof Schermata4Route
-  '/schermata-5': typeof Schermata5Route
-  '/schermata-6': typeof Schermata6Route
-  '/tris': typeof TrisRoute
+  '/ai': typeof AiRoute
+  '/anger': typeof AngerRoute
+  '/anxiety': typeof AnxietyRoute
+  '/clouds': typeof CloudsRoute
+  '/contacts': typeof ContactsRoute
+  '/memories': typeof MemoriesRoute
+  '/minigames': typeof MinigamesRoute
+  '/notes': typeof NotesRoute
+  '/panic': typeof PanicRoute
+  '/private': typeof PrivateRoute
+  '/sadness': typeof SadnessRoute
+  '/settings': typeof SettingsRoute
+  '/tic-tac-toe': typeof TicTacToeRoute
   '/api/public/jobs/daily-reminders': typeof ApiPublicJobsDailyRemindersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/lettera': typeof LetteraRoute
-  '/note': typeof NoteRoute
-  '/nuvola-1': typeof Nuvola1Route
-  '/nuvola-2': typeof Nuvola2Route
-  '/nuvola-3': typeof Nuvola3Route
-  '/nuvola-4': typeof Nuvola4Route
-  '/schermata-1': typeof Schermata1Route
-  '/schermata-2': typeof Schermata2Route
-  '/schermata-3': typeof Schermata3Route
-  '/schermata-4': typeof Schermata4Route
-  '/schermata-5': typeof Schermata5Route
-  '/schermata-6': typeof Schermata6Route
-  '/tris': typeof TrisRoute
+  '/ai': typeof AiRoute
+  '/anger': typeof AngerRoute
+  '/anxiety': typeof AnxietyRoute
+  '/clouds': typeof CloudsRoute
+  '/contacts': typeof ContactsRoute
+  '/memories': typeof MemoriesRoute
+  '/minigames': typeof MinigamesRoute
+  '/notes': typeof NotesRoute
+  '/panic': typeof PanicRoute
+  '/private': typeof PrivateRoute
+  '/sadness': typeof SadnessRoute
+  '/settings': typeof SettingsRoute
+  '/tic-tac-toe': typeof TicTacToeRoute
   '/api/public/jobs/daily-reminders': typeof ApiPublicJobsDailyRemindersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/lettera': typeof LetteraRoute
-  '/note': typeof NoteRoute
-  '/nuvola-1': typeof Nuvola1Route
-  '/nuvola-2': typeof Nuvola2Route
-  '/nuvola-3': typeof Nuvola3Route
-  '/nuvola-4': typeof Nuvola4Route
-  '/schermata-1': typeof Schermata1Route
-  '/schermata-2': typeof Schermata2Route
-  '/schermata-3': typeof Schermata3Route
-  '/schermata-4': typeof Schermata4Route
-  '/schermata-5': typeof Schermata5Route
-  '/schermata-6': typeof Schermata6Route
-  '/tris': typeof TrisRoute
+  '/ai': typeof AiRoute
+  '/anger': typeof AngerRoute
+  '/anxiety': typeof AnxietyRoute
+  '/clouds': typeof CloudsRoute
+  '/contacts': typeof ContactsRoute
+  '/memories': typeof MemoriesRoute
+  '/minigames': typeof MinigamesRoute
+  '/notes': typeof NotesRoute
+  '/panic': typeof PanicRoute
+  '/private': typeof PrivateRoute
+  '/sadness': typeof SadnessRoute
+  '/settings': typeof SettingsRoute
+  '/tic-tac-toe': typeof TicTacToeRoute
   '/api/public/jobs/daily-reminders': typeof ApiPublicJobsDailyRemindersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/lettera'
-    | '/note'
-    | '/nuvola-1'
-    | '/nuvola-2'
-    | '/nuvola-3'
-    | '/nuvola-4'
-    | '/schermata-1'
-    | '/schermata-2'
-    | '/schermata-3'
-    | '/schermata-4'
-    | '/schermata-5'
-    | '/schermata-6'
-    | '/tris'
+    | '/ai'
+    | '/anger'
+    | '/anxiety'
+    | '/clouds'
+    | '/contacts'
+    | '/memories'
+    | '/minigames'
+    | '/notes'
+    | '/panic'
+    | '/private'
+    | '/sadness'
+    | '/settings'
+    | '/tic-tac-toe'
     | '/api/public/jobs/daily-reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/lettera'
-    | '/note'
-    | '/nuvola-1'
-    | '/nuvola-2'
-    | '/nuvola-3'
-    | '/nuvola-4'
-    | '/schermata-1'
-    | '/schermata-2'
-    | '/schermata-3'
-    | '/schermata-4'
-    | '/schermata-5'
-    | '/schermata-6'
-    | '/tris'
+    | '/ai'
+    | '/anger'
+    | '/anxiety'
+    | '/clouds'
+    | '/contacts'
+    | '/memories'
+    | '/minigames'
+    | '/notes'
+    | '/panic'
+    | '/private'
+    | '/sadness'
+    | '/settings'
+    | '/tic-tac-toe'
     | '/api/public/jobs/daily-reminders'
   id:
     | '__root__'
     | '/'
-    | '/lettera'
-    | '/note'
-    | '/nuvola-1'
-    | '/nuvola-2'
-    | '/nuvola-3'
-    | '/nuvola-4'
-    | '/schermata-1'
-    | '/schermata-2'
-    | '/schermata-3'
-    | '/schermata-4'
-    | '/schermata-5'
-    | '/schermata-6'
-    | '/tris'
+    | '/ai'
+    | '/anger'
+    | '/anxiety'
+    | '/clouds'
+    | '/contacts'
+    | '/memories'
+    | '/minigames'
+    | '/notes'
+    | '/panic'
+    | '/private'
+    | '/sadness'
+    | '/settings'
+    | '/tic-tac-toe'
     | '/api/public/jobs/daily-reminders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  LetteraRoute: typeof LetteraRoute
-  NoteRoute: typeof NoteRoute
-  Nuvola1Route: typeof Nuvola1Route
-  Nuvola2Route: typeof Nuvola2Route
-  Nuvola3Route: typeof Nuvola3Route
-  Nuvola4Route: typeof Nuvola4Route
-  Schermata1Route: typeof Schermata1Route
-  Schermata2Route: typeof Schermata2Route
-  Schermata3Route: typeof Schermata3Route
-  Schermata4Route: typeof Schermata4Route
-  Schermata5Route: typeof Schermata5Route
-  Schermata6Route: typeof Schermata6Route
-  TrisRoute: typeof TrisRoute
+  AiRoute: typeof AiRoute
+  AngerRoute: typeof AngerRoute
+  AnxietyRoute: typeof AnxietyRoute
+  CloudsRoute: typeof CloudsRoute
+  ContactsRoute: typeof ContactsRoute
+  MemoriesRoute: typeof MemoriesRoute
+  MinigamesRoute: typeof MinigamesRoute
+  NotesRoute: typeof NotesRoute
+  PanicRoute: typeof PanicRoute
+  PrivateRoute: typeof PrivateRoute
+  SadnessRoute: typeof SadnessRoute
+  SettingsRoute: typeof SettingsRoute
+  TicTacToeRoute: typeof TicTacToeRoute
   ApiPublicJobsDailyRemindersRoute: typeof ApiPublicJobsDailyRemindersRoute
 }
 
@@ -235,95 +235,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lettera': {
-      id: '/lettera'
-      path: '/lettera'
-      fullPath: '/lettera'
-      preLoaderRoute: typeof LetteraRouteImport
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/note': {
-      id: '/note'
-      path: '/note'
-      fullPath: '/note'
-      preLoaderRoute: typeof NoteRouteImport
+    '/anger': {
+      id: '/anger'
+      path: '/anger'
+      fullPath: '/anger'
+      preLoaderRoute: typeof AngerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nuvola-1': {
-      id: '/nuvola-1'
-      path: '/nuvola-1'
-      fullPath: '/nuvola-1'
-      preLoaderRoute: typeof Nuvola1RouteImport
+    '/anxiety': {
+      id: '/anxiety'
+      path: '/anxiety'
+      fullPath: '/anxiety'
+      preLoaderRoute: typeof AnxietyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nuvola-2': {
-      id: '/nuvola-2'
-      path: '/nuvola-2'
-      fullPath: '/nuvola-2'
-      preLoaderRoute: typeof Nuvola2RouteImport
+    '/clouds': {
+      id: '/clouds'
+      path: '/clouds'
+      fullPath: '/clouds'
+      preLoaderRoute: typeof CloudsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nuvola-3': {
-      id: '/nuvola-3'
-      path: '/nuvola-3'
-      fullPath: '/nuvola-3'
-      preLoaderRoute: typeof Nuvola3RouteImport
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nuvola-4': {
-      id: '/nuvola-4'
-      path: '/nuvola-4'
-      fullPath: '/nuvola-4'
-      preLoaderRoute: typeof Nuvola4RouteImport
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-1': {
-      id: '/schermata-1'
-      path: '/schermata-1'
-      fullPath: '/schermata-1'
-      preLoaderRoute: typeof Schermata1RouteImport
+    '/minigames': {
+      id: '/minigames'
+      path: '/minigames'
+      fullPath: '/minigames'
+      preLoaderRoute: typeof MinigamesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-2': {
-      id: '/schermata-2'
-      path: '/schermata-2'
-      fullPath: '/schermata-2'
-      preLoaderRoute: typeof Schermata2RouteImport
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-3': {
-      id: '/schermata-3'
-      path: '/schermata-3'
-      fullPath: '/schermata-3'
-      preLoaderRoute: typeof Schermata3RouteImport
+    '/panic': {
+      id: '/panic'
+      path: '/panic'
+      fullPath: '/panic'
+      preLoaderRoute: typeof PanicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-4': {
-      id: '/schermata-4'
-      path: '/schermata-4'
-      fullPath: '/schermata-4'
-      preLoaderRoute: typeof Schermata4RouteImport
+    '/private': {
+      id: '/private'
+      path: '/private'
+      fullPath: '/private'
+      preLoaderRoute: typeof PrivateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-5': {
-      id: '/schermata-5'
-      path: '/schermata-5'
-      fullPath: '/schermata-5'
-      preLoaderRoute: typeof Schermata5RouteImport
+    '/sadness': {
+      id: '/sadness'
+      path: '/sadness'
+      fullPath: '/sadness'
+      preLoaderRoute: typeof SadnessRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/schermata-6': {
-      id: '/schermata-6'
-      path: '/schermata-6'
-      fullPath: '/schermata-6'
-      preLoaderRoute: typeof Schermata6RouteImport
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tris': {
-      id: '/tris'
-      path: '/tris'
-      fullPath: '/tris'
-      preLoaderRoute: typeof TrisRouteImport
+    '/tic-tac-toe': {
+      id: '/tic-tac-toe'
+      path: '/tic-tac-toe'
+      fullPath: '/tic-tac-toe'
+      preLoaderRoute: typeof TicTacToeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/jobs/daily-reminders': {
@@ -338,19 +338,19 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  LetteraRoute: LetteraRoute,
-  NoteRoute: NoteRoute,
-  Nuvola1Route: Nuvola1Route,
-  Nuvola2Route: Nuvola2Route,
-  Nuvola3Route: Nuvola3Route,
-  Nuvola4Route: Nuvola4Route,
-  Schermata1Route: Schermata1Route,
-  Schermata2Route: Schermata2Route,
-  Schermata3Route: Schermata3Route,
-  Schermata4Route: Schermata4Route,
-  Schermata5Route: Schermata5Route,
-  Schermata6Route: Schermata6Route,
-  TrisRoute: TrisRoute,
+  AiRoute: AiRoute,
+  AngerRoute: AngerRoute,
+  AnxietyRoute: AnxietyRoute,
+  CloudsRoute: CloudsRoute,
+  ContactsRoute: ContactsRoute,
+  MemoriesRoute: MemoriesRoute,
+  MinigamesRoute: MinigamesRoute,
+  NotesRoute: NotesRoute,
+  PanicRoute: PanicRoute,
+  PrivateRoute: PrivateRoute,
+  SadnessRoute: SadnessRoute,
+  SettingsRoute: SettingsRoute,
+  TicTacToeRoute: TicTacToeRoute,
   ApiPublicJobsDailyRemindersRoute: ApiPublicJobsDailyRemindersRoute,
 }
 export const routeTree = rootRouteImport

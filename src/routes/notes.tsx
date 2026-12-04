@@ -709,7 +709,7 @@ function Note() {
   );
 }
 
-export const Route = createFileRoute("/note")({
+export const Route = createFileRoute("/notes")({
   head: () => ({
     meta: [
       { title: "Le note della tua giornata — AngyHealth" },

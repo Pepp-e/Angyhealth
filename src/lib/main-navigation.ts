@@ -1,11 +1,11 @@
 import { Cloud, Compass, Heart, Settings, User } from "lucide-react";
 
 export const mainNavigation = [
-  { to: "/schermata-5", icon: Compass, label: "Schermata 5" },
-  { to: "/schermata-2", icon: Heart, label: "Schermata 2" },
+  { to: "/minigames", icon: Compass, label: "Schermata 5" },
+  { to: "/memories", icon: Heart, label: "Schermata 2" },
   { to: "/", icon: Cloud, label: "Schermata principale", center: true },
-  { to: "/schermata-4", icon: User, label: "Schermata 4" },
-  { to: "/schermata-6", icon: Settings, label: "Schermata 6" },
+  { to: "/contacts", icon: User, label: "Schermata 4" },
+  { to: "/settings", icon: Settings, label: "Schermata 6" },
 ] as const;
 
 export function adjacentMainPath(path: string, dx: number) {

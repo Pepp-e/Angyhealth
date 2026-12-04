@@ -61,7 +61,7 @@ export function Index() {
       </GlassPanel>
 
       <div className="flex flex-1 items-center justify-center">
-        <CloudButton to="/schermata-1" label={t("Vai alla seconda schermata")} />
+        <CloudButton to="/clouds" label={t("Vai alla seconda schermata")} />
       </div>
 
       <p className="animate-quick-bounce mb-[12svh] text-center text-base font-medium text-foreground">

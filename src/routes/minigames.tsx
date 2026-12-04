@@ -14,10 +14,10 @@ type Item = {
 
 /** Raccolta centrale dei minigiochi e contenuti delle nuvolette. */
 const items: Item[] = [
-  { title: "Rabbia", description: "Minigioco scratchcard: gratta via la rabbia.", to: "/nuvola-1" },
-  { title: "Panico", description: "Respira con calma: respirazione guidata.", to: "/nuvola-2" },
-  { title: "Tristezza", description: "Playlist Spotify per i momenti tristi.", to: "/nuvola-3" },
-  { title: "Ansia", description: "Ritorna al presente: esercizio di grounding.", to: "/nuvola-4" },
+  { title: "Rabbia", description: "Minigioco scratchcard: gratta via la rabbia.", to: "/anger" },
+  { title: "Panico", description: "Respira con calma: respirazione guidata.", to: "/panic" },
+  { title: "Tristezza", description: "Playlist Spotify per i momenti tristi.", to: "/sadness" },
+  { title: "Ansia", description: "Ritorna al presente: esercizio di grounding.", to: "/anxiety" },
 ];
 
 function Card({ item }: { item: Item }) {
@@ -42,7 +42,7 @@ function Card({ item }: { item: Item }) {
   );
 }
 
-export const Route = createFileRoute("/schermata-5")({
+export const Route = createFileRoute("/minigames")({
   head: () => ({
     meta: [
       { title: "Minigiochi — AngyHealth" },
@@ -80,11 +80,11 @@ export function MinigiochiScreen() {
         item={{
           title: "Le note della tua giornata",
           description: "Scrivi cosa ti passa per la mente.",
-          to: "/note",
+          to: "/notes",
         }}
       />
       <div className="mt-4">
-        <Card item={{ title: "Tris", description: "Da solo o in coppia.", to: "/tris" }} />
+        <Card item={{ title: "Tris", description: "Da solo o in coppia.", to: "/tic-tac-toe" }} />
       </div>
     </ScreenLayout>
   );

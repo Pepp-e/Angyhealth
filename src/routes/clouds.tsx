@@ -14,14 +14,14 @@ const clouds: {
   enterFrom: "left" | "right";
   enterDelay: string;
 }[] = [
-  { to: "/nuvola-1", label: "Rabbia", color: "red", align: "self-start", delay: "0s", enterFrom: "left", enterDelay: "0s" },
-  { to: "/nuvola-2", label: "Panico", color: "green", align: "self-end", delay: "0.9s", enterFrom: "right", enterDelay: "0.1s" },
-  { to: "/nuvola-3", label: "Tristezza", color: "blue", align: "self-start", delay: "1.8s", enterFrom: "left", enterDelay: "0.2s" },
-  { to: "/nuvola-4", label: "Ansia", color: "orange", align: "self-end", delay: "2.7s", enterFrom: "right", enterDelay: "0.3s" },
+  { to: "/anger", label: "Rabbia", color: "red", align: "self-start", delay: "0s", enterFrom: "left", enterDelay: "0s" },
+  { to: "/panic", label: "Panico", color: "green", align: "self-end", delay: "0.9s", enterFrom: "right", enterDelay: "0.1s" },
+  { to: "/sadness", label: "Tristezza", color: "blue", align: "self-start", delay: "1.8s", enterFrom: "left", enterDelay: "0.2s" },
+  { to: "/anxiety", label: "Ansia", color: "orange", align: "self-end", delay: "2.7s", enterFrom: "right", enterDelay: "0.3s" },
 ];
 
 
-export const Route = createFileRoute("/schermata-1")({
+export const Route = createFileRoute("/clouds")({
   head: () => ({
     meta: [
       { title: "Schermata 1 — AngyHealth" },

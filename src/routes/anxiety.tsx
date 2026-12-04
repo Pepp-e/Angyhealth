@@ -3,7 +3,7 @@ import { ScreenLayout } from "@/components/ScreenLayout";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { GroundingGame } from "@/components/GroundingGame";
 
-export const Route = createFileRoute("/nuvola-4")({
+export const Route = createFileRoute("/anxiety")({
   head: () => ({
     meta: [
       { title: "Sei in ansia? Ritorna al presente — AngyHealth" },

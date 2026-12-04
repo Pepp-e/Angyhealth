@@ -78,7 +78,7 @@ export function Ricordi() {
 
       {version === "2202" && (
         <Link
-          to="/lettera"
+          to="/private"
           onClick={() => vibrate(20)}
           className="glass mt-4 block rounded-3xl px-6 py-4 text-center text-base font-semibold text-[#112942] shadow-[0_0_12px_rgba(255,255,255,0.35)] transition-transform active:scale-[0.97]"
         >
@@ -89,7 +89,7 @@ export function Ricordi() {
   );
 }
 
-export const Route = createFileRoute("/schermata-2")({
+export const Route = createFileRoute("/memories")({
   head: () => ({
     meta: [
       { title: "Rivivi i tuoi ricordi! — AngyHealth" },

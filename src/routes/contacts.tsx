@@ -6,7 +6,7 @@ import { ContactsSection } from "@/components/ContactsSection";
 import { vibrate } from "@/lib/vibration";
 import { useT } from "@/lib/i18n";
 
-export const Route = createFileRoute("/schermata-4")({
+export const Route = createFileRoute("/contacts")({
   head: () => ({
     meta: [
       { title: "A chi posso chiedere aiuto? — AngyHealth" },

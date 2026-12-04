@@ -3,7 +3,7 @@ import { ScreenLayout } from "@/components/ScreenLayout";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScratchCard } from "@/components/ScratchCard";
 
-export const Route = createFileRoute("/nuvola-1")({
+export const Route = createFileRoute("/anger")({
   head: () => ({
     meta: [
       { title: "Rabbia — AngyHealth" },

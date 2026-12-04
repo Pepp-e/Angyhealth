@@ -3,7 +3,7 @@ import { ScreenLayout } from "@/components/ScreenLayout";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { TrisGame } from "@/components/TrisGame";
 
-export const Route = createFileRoute("/tris")({
+export const Route = createFileRoute("/tic-tac-toe")({
   head: () => ({ meta: [
     { title: "Tris — AngyHealth" },
     { name: "description", content: "Gioca a Tris contro il computer o in coppia sullo stesso dispositivo." },

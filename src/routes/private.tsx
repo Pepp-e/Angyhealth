@@ -5,7 +5,7 @@ import { GlassPanel } from "@/components/GlassPanel";
 import { useT } from "@/lib/i18n";
 import letteraFoto from "@/assets/lettera-foto.jpg.asset.json";
 
-export const Route = createFileRoute("/lettera")({
+export const Route = createFileRoute("/private")({
   head: () => ({
     meta: [
       { title: "Per quando non ti senti abbastanza — AngyHealth" },
