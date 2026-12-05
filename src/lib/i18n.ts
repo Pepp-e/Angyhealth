@@ -163,6 +163,7 @@ const EN: Record<string, string> = {
   Impostazioni: "Settings",
   Vibrazione: "Vibration",
   "Feedback tattile": "Haptic feedback",
+  "Feedback visivo": "Visual feedback",
   "Modalità notte": "Night mode",
   "Modalità giorno": "Day mode",
   "Torna al pin": "Back to the pin",

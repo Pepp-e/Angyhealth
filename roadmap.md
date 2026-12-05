@@ -1,4 +1,5 @@
 # Daily push notifications
+- [x] Add light visual touch feedback on iPhone/Android with a persistent Settings toggle; 10 focused tests and mobile Chromium/WebKit checks passed for press/release, off state, reload persistence and editable/drawing exclusions. Physical devices not tested.
 - [x] Align native back and the site button, safe direct-entry parents and installed-iOS edge gesture; 22 tests and Chromium/WebKit mobile flows passed (0000, direct Notes, reload, back/forward, Clouds and vertical gesture exclusion). Physical-device gestures and vibration remain unverified.
 - [x] Update only Tris mode selection, three bot difficulties, solid symbols and matching turn colors; 14 rules tests and Chromium/WebKit 384×753 day/night IT/EN checks passed for all levels, pair wins/draw, turn colors and alternating restart. Physical devices not tested.
 - [x] Add Tris below Notes; 8 rules tests and Chromium/WebKit mobile checks passed for solo/pair wins, draw, turns, alternating restart, mode cancellation, both PIN versions, day/night and IT/EN.

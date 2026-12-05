@@ -22,6 +22,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { Analytics } from "@/components/Analytics";
 import { haptic, iosVibrationScript } from "@/lib/vibration";
+import { installVisualTouchFeedback } from "@/lib/visual-feedback";
 import { BROWSER_SAFE_GAP_PX, getBrowserViewportMetrics } from "@/lib/browser-viewport";
 import "@/lib/install-prompt";
 import { safariToolbarScript } from "@/lib/safari-toolbar";
@@ -216,6 +217,9 @@ function RootComponent() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
+  // Micro-pressione visiva indipendente dalla vibrazione nativa.
+  useEffect(() => installVisualTouchFeedback(), []);
 
   // Viewport reale: adatta il contenuto alle barre native e alla tastiera,
   // lasciando invariate posizione e geometria della navigazione interna.

@@ -17,6 +17,10 @@ import { useT } from "@/lib/i18n";
 import { openPrivacySettings } from "@/lib/consent";
 import { NotificationsSettings } from "@/components/NotificationsSettings";
 import { InstallAppButton } from "@/components/InstallAppButton";
+import {
+  isVisualFeedbackEnabled,
+  setVisualFeedbackEnabled,
+} from "@/lib/visual-feedback";
 
 function ToggleRow({
   label,
@@ -89,6 +93,26 @@ function HapticsToggle() {
   );
 }
 
+function VisualFeedbackToggle() {
+  const [enabled, setEnabled] = useState(true);
+
+  useEffect(() => {
+    setEnabled(isVisualFeedbackEnabled());
+  }, []);
+
+  return (
+    <ToggleRow
+      label="Feedback visivo"
+      enabled={enabled}
+      className="mt-4"
+      onToggle={() => {
+        const next = !enabled;
+        setEnabled(next);
+        setVisualFeedbackEnabled(next);
+      }}
+    />
+  );
+}
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -113,6 +137,8 @@ export function Impostazioni() {
       <VibrationToggle />
 
       <HapticsToggle />
+
+      <VisualFeedbackToggle />
 
       <NotificationsSettings />
 

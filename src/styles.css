@@ -9,6 +9,19 @@
   display: none !important;
 }
 
+/* Micro-pressione touch condivisa: scale si compone con le trasformazioni esistenti. */
+.visual-touch-target {
+  transition: scale 150ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms ease-out;
+}
+.visual-touch-target.visual-touch-active {
+  scale: 0.97;
+  opacity: 0.94;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-touch-target { transition: none; }
+  .visual-touch-target.visual-touch-active { scale: none; }
+}
+
 /* The push row reuses the exact same classes and theme behavior as the other settings rows. */
 
 /* Independent viewport decoration, below the unchanged navigation controls. */
