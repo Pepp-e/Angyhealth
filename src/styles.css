@@ -4,6 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Target only the badge injected on published deployments, including reinsertion. */
+#lovable-badge {
+  display: none !important;
+}
+
 /* The push row reuses the exact same classes and theme behavior as the other settings rows. */
 
 /* Independent viewport decoration, below the unchanged navigation controls. */
