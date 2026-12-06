@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { GlassPanel } from "@/components/GlassPanel";
+import { Button } from "@/components/ui/button";
 import {
   isVibrationEnabled,
   setVibrationEnabled,
@@ -94,6 +95,7 @@ function HapticsToggle() {
 }
 
 function VisualFeedbackToggle() {
+  const t = useT();
   const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
@@ -101,16 +103,24 @@ function VisualFeedbackToggle() {
   }, []);
 
   return (
-    <ToggleRow
-      label="Feedback visivo"
-      enabled={enabled}
-      className="mt-4"
-      onToggle={() => {
+    <Button
+      type="button"
+      variant="ghost"
+      role="switch"
+      aria-label={t("Feedback visivo")}
+      aria-checked={enabled}
+      className="glass mt-4 flex h-auto w-full justify-between rounded-3xl px-5 py-4 text-base text-foreground hover:bg-transparent"
+      onClick={() => {
         const next = !enabled;
         setEnabled(next);
         setVisualFeedbackEnabled(next);
       }}
-    />
+    >
+      <span>{t("Feedback visivo")}</span>
+      <span aria-hidden="true" className={`glass-center box-border flex h-8 w-14 shrink-0 items-center rounded-full p-[3px] transition-colors ${enabled ? "justify-end bg-[var(--touch-switch-on)]" : "justify-start bg-[var(--touch-switch-off)]"}`}>
+        <span className="block size-6 shrink-0 rounded-full bg-[var(--touch-switch-knob)] shadow-md transition-all" />
+      </span>
+    </Button>
   );
 }
 
@@ -121,6 +131,8 @@ export const Route = createFileRoute("/settings")({
       { name: "description", content: "Impostazioni dell'app AngyHealth, incluso il controllo della vibrazione." },
       { property: "og:title", content: "Impostazioni — AngyHealth" },
       { property: "og:description", content: "Impostazioni dell'app AngyHealth, incluso il controllo della vibrazione." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Impostazioni,

@@ -36,8 +36,13 @@ describe("visual touch feedback preference", () => {
   it("updates the global switch immediately", () => {
     useStoredPreference(null);
     const toggle = vi.fn();
-    vi.stubGlobal("document", { documentElement: { classList: { toggle } } });
+    const remove = vi.fn();
+    vi.stubGlobal("document", {
+      documentElement: { classList: { toggle } },
+      querySelectorAll: () => [{ classList: { remove } }],
+    });
     setVisualFeedbackEnabled(false);
     expect(toggle).toHaveBeenCalledWith("visual-feedback-disabled", true);
+    expect(remove).toHaveBeenCalledWith("visual-touch-active", "visual-touch-target");
   });
 });

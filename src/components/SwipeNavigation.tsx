@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Comp
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { adjacentMainPath, commitsSwipe, mainNavigation, springFrames, swipeExcludedSelector, swipeIntent } from "@/lib/main-navigation";
 import { SwipePreviewContext } from "@/lib/swipe-preview";
+import { navigationProgress, publishNavigationFeedback } from "@/lib/navigation-feedback";
 
 const loaders = {
   "/": () => import("@/routes/index").then((m) => ({ default: m.Index })),
@@ -51,6 +52,7 @@ export function SwipeNavigation({ children }: { children: ReactNode }) {
     }
     const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reset = () => {
+      publishNavigationFeedback({ from: path, progress: [0], duration: 0 });
       cancelAnimationFrame(frame.current);
       animations.current.forEach((animation) => animation.cancel());
       animations.current = [];
@@ -69,6 +71,7 @@ export function SwipeNavigation({ children }: { children: ReactNode }) {
       const dx = target.current ? g.dx : Math.sign(g.dx) * g.width * 0.22 * (1 - Math.exp(-Math.abs(g.dx) / (g.width * 0.6)));
       if (live.current) live.current.style.transform = `translate3d(${dx}px,0,0)`;
       if (preview.current) preview.current.style.transform = `translate3d(${dx + (g.dx < 0 ? g.width : -g.width)}px,0,0)`;
+      publishNavigationFeedback({ from: path, ...(target.current ? { to: target.current } : {}), progress: target.current ? navigationProgress([dx], g.width) : [0], duration: 0 });
     };
     const start = (event: TouchEvent) => {
       if (event.touches.length !== 1) { if (gesture.current) void finish(false); return; }
@@ -145,6 +148,7 @@ export function SwipeNavigation({ children }: { children: ReactNode }) {
       };
       animate(live.current, 0);
       if (next) animate(preview.current, offset);
+      publishNavigationFeedback({ from: path, ...(next ? { to: next } : {}), progress: next ? navigationProgress(frames, g.width) : [0, 0], duration });
       await Promise.all(animations.current.map((animation) => animation.finished.catch(() => {})));
       if (disposed) return;
       if (commit) {

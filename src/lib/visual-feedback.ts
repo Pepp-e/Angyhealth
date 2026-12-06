@@ -27,6 +27,11 @@ export function setVisualFeedbackEnabled(enabled: boolean) {
   }
   if (typeof document !== "undefined") {
     document.documentElement.classList.toggle(DISABLED_CLASS, !enabled);
+    if (!enabled) {
+      document.querySelectorAll(`.${ACTIVE_CLASS}`).forEach((element) => {
+        element.classList.remove(ACTIVE_CLASS, TARGET_CLASS);
+      });
+    }
   }
 }
 
