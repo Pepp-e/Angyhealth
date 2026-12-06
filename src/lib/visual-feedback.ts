@@ -57,7 +57,7 @@ export function installVisualTouchFeedback() {
       released.classList.remove(TARGET_CLASS);
       if (target === released) target = null;
       releaseTimer = undefined;
-    }, 150);
+    }, 380);
   };
 
   const onPointerDown = (event: PointerEvent) => {
