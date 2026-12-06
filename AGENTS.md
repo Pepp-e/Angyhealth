@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Daily notifications use native Web Push and a messaging-only worker, never app-shell caching, to preserve the existing PWA behavior.
+- Visual touch feedback uses shared CSS tokens and independent scale with a release transition; intensify backdrop sampling only on existing glass controls to preserve resting styles and other transforms.
 - Back navigation uses TanStack history with one parent entry seeded before browser router creation for direct secondary visits; native back and the shared button use the same feedback, with an edge-touch fallback only on installed iOS to avoid duplicating browser gestures.
 - Native toolbar tint hints are scoped to iPhone Safari: sample the existing sky-bottom token for theme-color and paint only the document canvas behind the original sky, so Chrome and screen geometry remain unchanged.
 - Global touch policy uses CSS pan-x/pan-y plus root Safari gesture guards without changing viewport metadata; editable fields retain selection and clipboard menus to preserve text entry.

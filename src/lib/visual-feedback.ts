@@ -30,7 +30,7 @@ export function setVisualFeedbackEnabled(enabled: boolean) {
   }
 }
 
-/** Pressione lieve e centralizzata; nessuna modifica a click, scroll o vibrazione. */
+/** Pressione elastica centralizzata; nessuna modifica a click, scroll o vibrazione. */
 export function installVisualTouchFeedback() {
   if (typeof document === "undefined") return () => undefined;
 
@@ -57,7 +57,7 @@ export function installVisualTouchFeedback() {
       released.classList.remove(TARGET_CLASS);
       if (target === released) target = null;
       releaseTimer = undefined;
-    }, 150);
+    }, 420);
   };
 
   const onPointerDown = (event: PointerEvent) => {
